@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: whatsapp_crm_app
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+    volumes:
+      - ./:/var/www
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - DB_DATABASE=whatsapp_crm
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=1234
+      - APP_URL=http://localhost:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: >
+      bash -c "composer install && npm install && php artisan key:generate --force && php artisan migrate --force && composer run dev"

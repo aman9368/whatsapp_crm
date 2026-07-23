@@ -1,0 +1,14 @@
+docker exec -it whatsapp_crm_app php artisan db:seed
+docker exec -it whatsapp_crm_app php artisan migrate
+docker exec -it whatsapp_crm_app php artisan migrate:fresh
+docker exec -it whatsapp_crm_app php artisan migrate:fresh --seed
+
+docker exec -it whatsapp_crm_app php artisan queue:work --tries=1 --timeout=3600
+docker exec -it whatsapp_crm_app php artisan queue:listen --tries=1 --timeout=3600
+
+
+
+docker exec -it whatsapp_crm_db psql -U postgres -d whatsapp_crm -c "SELECT * FROM jobs;"
+
+
+docker exec -it whatsapp_crm_app php artisan queue:work
